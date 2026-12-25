@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#09172b" />
+    <title>Winter Express · Snow Globe</title>
+    <link rel="icon" href="/crystal.svg" />
+  </head>
+  <body>
+    <main>
+      <canvas
+        tabindex="0"
+        aria-label="Interactive snow globe. Drag to rotate. Move back and forth quickly to shake. Use arrow keys to turn and Space to shake."
+      ></canvas>
+      <header>
+        <h1><img src="/crystal.svg" alt="" />Winter Express</h1>
+        <nav aria-label="Scene controls">
+          <button id="restore" title="Restore village" aria-label="Restore village" hidden>
+            <svg viewBox="0 0 24 24"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6" /></svg>
+          </button>
+          <button id="sound" title="Turn sound on" aria-label="Turn sound on" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path d="M11 4.5 5.7 9H2.5v6h3.2l5.3 4.5Z" />
+              <path class="off" d="m16 10 5 5m0-5-5 5" />
+              <path class="on" d="M15.5 9a4 4 0 0 1 0 6M18 5.5a8.6 8.6 0 0 1 0 13" />
+            </svg>
+          </button>
+          <button id="full" title="Enter fullscreen" aria-label="Enter fullscreen" aria-pressed="false">
+            <svg viewBox="0 0 24 24">
+              <path class="off" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5" />
+              <path class="on" d="M9 4v5H4m16 0h-5V4M4 15h5v5m6 0v-5h5" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <div id="hint"><span>Drag to turn</span><i></i><span>Move back and forth to shake</span></div>
+      <span id="motion" hidden>Tap the globe to enable phone shake</span>
+      <span id="status" role="status"></span>
+      <p hidden id="error">
+        This snow globe needs WebGL 2. Enable hardware acceleration or open it in a WebGL-enabled
+        browser.
+      </p>
+    </main>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>
